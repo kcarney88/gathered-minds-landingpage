@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gathered Minds — Curiosity Doesn't Have an Age Limit</title>
+  <meta name="description" content="A content brand about lifelong curiosity and real connection — for families who learn differently, and adults rebuilding a life with wonder in it." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:      #FAF6F0;
+      --cream-dark: #F2EBE0;
+      --sage:       #7A9E7E;
+      --sage-light: #A8C5AB;
+      --sage-pale:  #E8F0E9;
+      --terra:      #C07850;
+      --terra-light:#D9967A;
+      --terra-pale: #F5E8DF;
+      --brown:      #5C3D2E;
+      --brown-mid:  #8B5E45;
+      --text:       #3D2B1F;
+      --text-mid:   #6B4E3D;
+      --text-light: #9A7A6A;
+
+      --font-serif: 'Lora', Georgia, serif;
+      --font-sans:  'Nunito', system-ui, sans-serif;
+
+      --max-w: 860px;
+      --max-w-wide: 1100px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 246, 240, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--cream-dark);
+      padding: 0.75rem 1.5rem;
+    }
+    .nav-inner {
+      max-width: var(--max-w-wide);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--brown);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-mid);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--terra); }
+
+    @media (max-width: 540px) {
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.82rem; }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 4.5rem 1.5rem; }
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+    .container-wide {
+      max-width: var(--max-w-wide);
+      margin: 0 auto;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, var(--cream) 0%, var(--cream-dark) 55%, var(--terra-pale) 100%);
+      padding: 6rem 1.5rem 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -120px;
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, var(--sage-pale) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -80px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, var(--terra-pale) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero .container { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+      line-height: 1.2;
+      color: var(--brown);
+      margin-bottom: 1.25rem;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--terra);
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--text-mid);
+      max-width: 540px;
+      margin: 0 auto 2.25rem;
+      line-height: 1.6;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(192, 120, 80, 0.28);
+    }
+    .btn-primary {
+      background: var(--terra);
+      color: #fff;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--terra);
+      border: 2px solid var(--terra);
+    }
+    .btn-outline:hover { background: var(--terra-pale); }
+    .btn-sage {
+      background: var(--sage);
+      color: #fff;
+    }
+    .btn-sage:hover {
+      box-shadow: 0 6px 20px rgba(122, 158, 126, 0.32);
+    }
+
+    /* ── IDEA BRIDGE ── */
+    .idea {
+      background: var(--cream-dark);
+      text-align: center;
+    }
+    .idea h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      color: var(--brown);
+      margin-bottom: 1.25rem;
+      line-height: 1.3;
+    }
+    .idea p {
+      color: var(--text-mid);
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1.075rem;
+    }
+    .idea p + p { margin-top: 1rem; }
+    .idea .pull-line {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--terra);
+      display: block;
+      margin-top: 1.75rem;
+    }
+
+    /* ── TWO THREADS ── */
+    .threads { background: var(--cream); }
+    .threads h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      color: var(--brown);
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .threads-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+    }
+    @media (max-width: 640px) {
+      .threads-grid { grid-template-columns: 1fr; }
+    }
+    .thread-card {
+      background: var(--cream-dark);
+      border-radius: 16px;
+      padding: 2rem 1.75rem;
+      border-top: 4px solid transparent;
+      position: relative;
+    }
+    .thread-card.families { border-top-color: var(--sage); }
+    .thread-card.adults   { border-top-color: var(--terra); }
+    .thread-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+    .thread-card.families .thread-tag {
+      background: var(--sage-pale);
+      color: var(--sage);
+    }
+    .thread-card.adults .thread-tag {
+      background: var(--terra-pale);
+      color: var(--terra);
+    }
+    .thread-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      color: var(--brown);
+      margin-bottom: 0.75rem;
+    }
+    .thread-card p {
+      color: var(--text-mid);
+      font-size: 0.975rem;
+      line-height: 1.65;
+    }
+    .thread-card .thread-note {
+      margin-top: 1rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+
+    /* ── FEATURED PRODUCT ── */
+    .product {
+      background: linear-gradient(135deg, var(--sage-pale) 0%, var(--cream) 100%);
+    }
+    .product-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    @media (max-width: 680px) {
+      .product-inner { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    .product-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 0.75rem;
+    }
+    .product h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      color: var(--brown);
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+    .product h2 em {
+      color: var(--sage);
+      font-style: italic;
+    }
+    .product p { color: var(--text-mid); margin-bottom: 1rem; }
+    .product p + p { margin-top: 0.5rem; }
+    .product-visual {
+      background: var(--cream-dark);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(92, 61, 46, 0.10);
+    }
+    .product-visual .day-counter {
+      font-family: var(--font-serif);
+      font-size: 4rem;
+      font-weight: 600;
+      color: var(--terra);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .product-visual .day-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+    }
+    .product-visual .sample-prompt {
+      background: white;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      line-height: 1.5;
+      text-align: left;
+      box-shadow: 0 2px 8px rgba(92, 61, 46, 0.06);
+    }
+    .prompt-meta {
+      margin-top: 0.6rem;
+      font-size: 0.78rem;
+      font-style: normal;
+      font-family: var(--font-sans);
+      color: var(--text-light);
+    }
+
+    /* ── EMAIL SIGNUP ── */
+    .signup {
+      background: var(--brown);
+      text-align: center;
+    }
+    .signup h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      color: var(--cream);
+      margin-bottom: 0.75rem;
+    }
+    .signup p {
+      color: rgba(250, 246, 240, 0.7);
+      margin-bottom: 2rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .signup-form {
+      display: flex;
+      gap: 0.75rem;
+      max-width: 440px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .signup-form input[type="email"] {
+      flex: 1 1 220px;
+      padding: 0.85rem 1.25rem;
+      border-radius: 50px;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      background: rgba(250, 246, 240, 0.12);
+      color: var(--cream);
+      outline: none;
+      border: 2px solid rgba(250, 246, 240, 0.2);
+      transition: border-color 0.2s;
+    }
+    .signup-form input[type="email"]::placeholder { color: rgba(250, 246, 240, 0.45); }
+    .signup-form input[type="email"]:focus { border-color: var(--terra-light); }
+    .signup-form .btn {
+      flex: 0 0 auto;
+      background: var(--terra);
+      color: #fff;
+      white-space: nowrap;
+    }
+    .signup-note {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: rgba(250, 246, 240, 0.45);
+    }
+
+    /* ── SOCIAL / FIND US ── */
+    .find-us { background: var(--terra-pale); text-align: center; }
+    .find-us h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      color: var(--brown);
+      margin-bottom: 0.75rem;
+    }
+    .find-us > .container > p {
+      color: var(--text-mid);
+      margin-bottom: 2rem;
+    }
+    .pull-quotes {
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+    }
+    .pull-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--brown-mid);
+      line-height: 1.55;
+      padding: 1.1rem 1.5rem;
+      border-left: 3px solid var(--terra-light);
+      text-align: left;
+      background: rgba(255,255,255,0.5);
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 1rem;
+    }
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.5rem;
+      border-radius: 50px;
+      background: white;
+      color: var(--brown);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 2px 8px rgba(92, 61, 46, 0.1);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .social-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(92, 61, 46, 0.16);
+    }
+    .social-icon {
+      width: 18px; height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown);
+      color: rgba(250, 246, 240, 0.6);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--cream);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .footer-tagline {
+      font-style: italic;
+      font-size: 0.875rem;
+      color: rgba(250, 246, 240, 0.5);
+      margin-bottom: 1.25rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      list-style: none;
+      margin-bottom: 1.25rem;
+    }
+    .footer-links a {
+      color: rgba(250, 246, 240, 0.55);
+      text-decoration: none;
+      font-size: 0.82rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--cream); }
+    .footer-copy {
+      font-size: 0.78rem;
+      color: rgba(250, 246, 240, 0.3);
+    }
+
+    /* ── DIVIDER ORNAMENT ── */
+    .ornament {
+      text-align: center;
+      margin: 0;
+      line-height: 0;
+      overflow: hidden;
+    }
+    .ornament svg { display: block; width: 100%; }
+
+    /* ── MISC ── */
+    .text-center { text-align: center; }
+    .mt-sm { margin-top: 1.25rem; }
+    .section-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 0.6rem;
+    }
+
+    /* ── FOCUS / A11Y ── */
+    :focus-visible {
+      outline: 3px solid var(--terra);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Gathered Minds</a>
+      <ul class="nav-links">
+        <li><a href="#for-families">For Families</a></li>
+        <li><a href="#for-adults">For Adults</a></li>
+        <li><a href="#challenge">The Challenge</a></li>
+        <li><a href="#signup">Newsletter</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="top">
+    <div class="container">
+      <span class="hero-eyebrow">A content brand about learning &amp; belonging</span>
+      <h1>
+        Curiosity doesn't have an <em>age limit.</em>
+      </h1>
+      <p class="hero-sub">
+        For kids who are still curious — and the adults who used to be. Gathered Minds is for families learning on their own terms, and for grown-ups quietly trying to find their way back to wonder and real connection.
+      </p>
+      <a href="#challenge" class="btn btn-primary">Explore the Small Connection Challenge</a>
+    </div>
+  </section>
+
+  <!-- wave ornament -->
+  <div class="ornament" aria-hidden="true">
+    <svg viewBox="0 0 1440 48" preserveAspectRatio="none" height="48" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 0 C240 48 480 0 720 24 C960 48 1200 0 1440 24 L1440 0 Z" fill="#F2EBE0"/>
+    </svg>
+  </div>
+
+  <!-- ── THE IDEA ── -->
+  <section class="idea" id="idea">
+    <div class="container">
+      <h2>The same culture that rushes children through childhood also produces isolated, exhausted adults.</h2>
+      <p>
+        We've built a world that treats learning like a performance and connection like a luxury. Kids lose the permission to be curious, to rest, to wander without a goal. And adults? We end up on the other side wondering how we got so disconnected — from friends, from hobbies, from the kind of quiet wondering we used to do.
+      </p>
+      <p>
+        Gathered Minds exists to push back on that. Not with a program, not with a 5-step plan — just with honest writing, resources, and a reminder that it's okay to slow down. For your family, and for yourself.
+      </p>
+      <em class="pull-line">"You don't have to earn the right to be interested in things."</em>
+    </div>
+  </section>
+
+  <!-- wave ornament -->
+  <div class="ornament" aria-hidden="true">
+    <svg viewBox="0 0 1440 48" preserveAspectRatio="none" height="48" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 24 C240 0 480 48 720 24 C960 0 1200 48 1440 24 L1440 48 L0 48 Z" fill="#FAF6F0"/>
+    </svg>
+  </div>
+
+  <!-- ── TWO THREADS ── -->
+  <section class="threads" id="for-families">
+    <div class="container">
+      <h2>Two threads. One through-line.</h2>
+      <div class="threads-grid">
+        <!-- Families -->
+        <div class="thread-card families" id="for-families">
+          <span class="thread-tag">For Families</span>
+          <h3>Learning that looks like real life</h3>
+          <p>
+            For homeschooling, unschooling, and curious-public-school families who believe that childhood is not a rehearsal for adulthood. Real life <em>is</em> the curriculum. Slowing down is not falling behind.
+          </p>
+          <p>
+            Gathered Minds is a companion for parents who want to protect their child's natural curiosity — not replace it with a checklist.
+          </p>
+          <span class="thread-note">No judgment on your method. No right way to do this.</span>
+        </div>
+        <!-- Adults -->
+        <div class="thread-card adults" id="for-adults">
+          <span class="thread-tag">For Adults</span>
+          <h3>Getting back to yourself — and other people</h3>
+          <p>
+            For adults who feel like they let their friendships quietly fade, lost track of what they're interested in, or forgot that they're allowed to have unstructured time.
+          </p>
+          <p>
+            This thread is about rebuilding a social life without the awkwardness of pretending you don't need one, and picking up curiosity again without the pressure to monetize it.
+          </p>
+          <span class="thread-note">You're not behind. You're just here now.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURED PRODUCT ── -->
+  <section class="product" id="challenge">
+    <div class="container-wide">
+      <div class="product-inner">
+
+        <!-- Visual / Card -->
+        <div class="product-visual" aria-hidden="false">
+          <div class="day-counter">30</div>
+          <div class="day-label">Days of Small Connections</div>
+          <div class="sample-prompt">
+            "Send a message to someone you've been meaning to reach out to. Not because you need something — just because you thought of them."
+            <div class="prompt-meta">Day 4 prompt — The Small Connection Challenge</div>
+          </div>
+        </div>
+
+        <!-- Copy -->
+        <div>
+          <span class="product-badge">Featured Resource</span>
+          <h2><em>The Small Connection Challenge</em></h2>
+          <p>
+            A 30-day prompt guide for adults who want to rebuild their friendships — or build new ones — without it feeling like a project or a performance.
+          </p>
+          <p>
+            Each day is one small, low-stakes prompt. Some take two minutes. None of them require you to be extroverted, put-together, or ready for a Big Social Moment. They just move you, gently, in the direction of other people.
+          </p>
+          <p>
+            No urgency, no hustle, no "be your best self" framing. Just 30 honest invitations to show up for the people in your life — and let them show up for you.
+          </p>
+          <a href="#" class="btn btn-primary mt-sm" target="_blank" rel="noopener">Get the Challenge &rarr;</a>
+          <!-- Replace href="#" with your storefront URL (Etsy, Payhip, Stan Store, or Gumroad) -->
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EMAIL SIGNUP ── -->
+  <section class="signup" id="signup">
+    <div class="container">
+      <h2>Thoughts on curiosity and connection, sent occasionally.</h2>
+      <p>
+        No content calendar. No "exclusive community." Just writing about learning, loneliness, friendship, and what it looks like to slow down — whenever there's something worth saying.
+      </p>
+      <form class="signup-form" action="#" method="post" aria-label="Email signup">
+        <!-- Replace action="#" with your form handler (ConvertKit, Substack embed, etc.) -->
+        <input type="email" name="email" placeholder="your@email.com" required autocomplete="email" />
+        <button type="submit" class="btn">Join the list</button>
+      </form>
+      <p class="signup-note">No spam. Unsubscribe any time. Genuinely.</p>
+    </div>
+  </section>
+
+  <!-- ── FIND US ── -->
+  <section class="find-us" id="find-us">
+    <div class="container">
+      <h2>Where to find us</h2>
+      <p>Most of the conversation happens on Facebook — there's a public page and a community group. Come say hello.</p>
+
+      <div class="pull-quotes" role="complementary" aria-label="Brand perspective">
+        <blockquote class="pull-quote">
+          "We didn't lose our friends overnight. We lost them one cancelled plan at a time — and then we stopped making plans at all."
+        </blockquote>
+        <blockquote class="pull-quote">
+          "Childhood isn't a waiting room. Neither is adulthood."
+        </blockquote>
+      </div>
+
+      <div class="social-links">
+        <a href="https://www.facebook.com/share/1HBMUxsLpM/" class="social-link" target="_blank" rel="noopener" aria-label="Gathered Minds Facebook Page">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047v-2.66c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.514c-1.491 0-1.956.93-1.956 1.884v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+          </svg>
+          Facebook Page
+        </a>
+        <a href="https://www.facebook.com/share/g/18sPf7w3cV/" class="social-link" target="_blank" rel="noopener" aria-label="Gathered Minds Facebook Group">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047v-2.66c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.514c-1.491 0-1.956.93-1.956 1.884v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+          </svg>
+          Facebook Group
+        </a>
+        <a href="https://substack.com/@gatheredminds?utm_source=share&utm_medium=android&r=7203v1" class="social-link" target="_blank" rel="noopener" aria-label="Gathered Minds Newsletter on Substack">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/>
+          </svg>
+          Substack
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-brand">Gathered Minds</span>
+      <p class="footer-tagline">Curiosity doesn't have an age limit.</p>
+      <ul class="footer-links">
+        <li><a href="#idea">About</a></li>
+        <li><a href="#challenge">The Challenge</a></li>
+        <li><a href="#signup">Newsletter</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+      <p class="footer-copy">&copy; <span id="year"></span> Gathered Minds. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // smooth nav highlight (optional progressive enhancement)
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            navLinks.forEach(a => {
+              a.style.color = a.getAttribute('href') === '#' + e.target.id
+                ? 'var(--terra)' : '';
+            });
+          }
+        });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      sections.forEach(s => io.observe(s));
+    }
+  </script>
+</body>
+</html>
